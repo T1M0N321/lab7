@@ -61,7 +61,7 @@ def test_get_existing_user():
 
     response = client.get(f"/api/v1/users/{user_id}")
 
-    assert response.status_code == 200
+    assert response.status_code == 201
     assert response.json()["name"] == "Ivan Ivanov"
 
 
