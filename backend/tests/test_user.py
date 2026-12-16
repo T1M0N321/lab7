@@ -61,7 +61,7 @@ def test_get_existing_user():
 
     response = client.get(f"/api/v1/users/{user_id}")
 
-    assert response.status_code == 201
+    assert response.status_code == 200
     assert response.json()["name"] == "Ivan Ivanov"
 
 
@@ -77,7 +77,7 @@ def test_create_user():
         json={"name": "Anna Smirnova", "age": 22, "male": False},
     )
 
-    assert response.status_code == 200
+    assert response.status_code == 201
     assert isinstance(response.json(), int)
 
 
